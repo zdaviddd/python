@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+ <meta charset="UTF-8">
+ <title>Desafio 6 - Lista de Compras</title>
+</head>
+<body>
+ <h1>Lista de Compras</h1>
+ <input type="text" id="item" placeholder="Novo item">
+ <button onclick="adicionarItem()">Adicionar</button>
+ <ul id="lista"></ul>
+ 
+ <script>
+   const lista = [];
+ 
+   function atualizarLista() {
+     const ul = document.getElementById("lista");
+     ul.innerHTML = "";
+     lista.forEach((item, index) => {
+       ul.innerHTML += <li>${item} <button onclick="removerItem(${index})">Remover</button></li>;
+     });
+   }
+ 
+   function adicionarItem() {
+     const item = document.getElementById("item").value;
+     if (item) {
+       lista.push(item);
+       document.getElementById("item").value = "";
+       atualizarLista();
+     }
+   }
+ 
+   function removerItem(index) {
+     lista.splice(index, 1);
+     atualizarLista();
+   }
+ </script>
+</body>
+</html>
